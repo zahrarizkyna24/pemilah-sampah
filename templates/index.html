@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemilah Sampah – Kenali jenis sampah dari satu foto</title>
+  <meta name="description" content="Aplikasi klasifikasi sampah berbasis CNN dan MobileNetV2 yang dilatih pada dataset TrashNet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#beranda">Pemilah<span>Sampah</span></a>
+    <nav aria-label="Menu utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#model">Model</a>
+    </nav>
+    <a class="pill" href="#coba">Coba sekarang</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="beranda">
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>Pilah sampah<br>dengan sekali foto</h1>
+      <p>Model kecerdasan buatan yang mengenali kardus, kaca, logam, kertas, plastik, dan sampah lainnya dari sebuah gambar. Dilatih pada 2.527 foto dari dataset TrashNet.</p>
+      <div class="cta">
+        <a class="pill big" href="#coba">Coba sekarang</a>
+        <a class="link" href="#cara-kerja">Pelajari cara kerjanya</a>
+      </div>
+      <dl class="facts">
+        <div><dt>6</dt><dd>kategori sampah</dd></div>
+        <div><dt>2.527</dt><dd>gambar latih</dd></div>
+        <div><dt>81,58%</dt><dd>akurasi data uji</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="glow" aria-hidden="true"></div>
+      <figure class="stage" id="stage" aria-label="Contoh model mengenali foto sampah">
+        <img id="stage-img" src="{{ url_for('static', filename='img/plastic.jpg') }}" alt="Contoh foto sampah dari dataset TrashNet">
+        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+        <div class="scan" aria-hidden="true"></div>
+        <figcaption class="chip" aria-live="off">
+          <span class="dot" id="stage-dot"></span>
+          <b id="stage-label">Plastik</b>
+          <span id="stage-conf">99,8% yakin</span>
+        </figcaption>
+      </figure>
+      <p class="stage-note">Contoh gambar dari data uji TrashNet, diprediksi oleh model MobileNetV2 milik proyek ini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARA KERJA ============ -->
+<section class="sec" id="cara-kerja">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dari foto menjadi jawaban dalam hitungan detik</h2>
+      <p>Aplikasi ini memakai Convolutional Neural Network (CNN), jenis jaringan saraf tiruan yang pandai membaca pola visual seperti tekstur, bentuk, dan warna.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Unggah foto</h3>
+        <p>Pilih foto sampah dari galeri atau ambil langsung dengan kamera. Satu benda dengan latar polos memberi hasil terbaik.</p>
+      </li>
+      <li>
+        <h3>Gambar disiapkan</h3>
+        <p>Foto diubah ke ukuran 128 × 128 piksel dan nilai pikselnya dinormalisasi ke rentang 0 sampai 1, sama seperti saat model dilatih.</p>
+      </li>
+      <li>
+        <h3>Model memprediksi</h3>
+        <p>MobileNetV2 menghitung peluang untuk enam kategori. Kategori dengan peluang tertinggi menjadi jawaban, lengkap dengan persentasenya.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ KATEGORI ============ -->
+<section class="sec dark" id="kategori">
+  <div class="wrap">
+    <div class="head">
+      <h2>Enam kategori yang dikenali</h2>
+      <p>Angka pada tiap kartu adalah recall dari data uji: dari 100 gambar kategori itu, sekitar berapa yang berhasil dikenali model.</p>
+    </div>
+    <div class="cards">
+      <article class="card" style="--k:var(--k-cardboard)">
+        <img src="{{ url_for('static', filename='img/cardboard.jpg') }}" alt="Contoh kardus" loading="lazy">
+        <div class="card-b"><h3>Kardus</h3><div class="meter"><i style="width:86.67%"></i></div><p class="rc">Dikenali 86,7%</p>
+        <p>Pipihkan dan jaga tetap kering. Kardus yang basah atau berminyak sulit didaur ulang.</p></div>
+      </article>
+      <article class="card" style="--k:var(--k-glass)">
+        <img src="{{ url_for('static', filename='img/glass.jpg') }}" alt="Contoh kaca" loading="lazy">
+        <div class="card-b"><h3>Kaca</h3><div class="meter"><i style="width:84.21%"></i></div><p class="rc">Dikenali 84,2%</p>
+        <p>Bilas sebelum dibuang. Bungkus pecahan agar tidak melukai petugas kebersihan.</p></div>
+      </article>
+      <article class="card" style="--k:var(--k-metal)">
+        <img src="{{ url_for('static', filename='img/metal.jpg') }}" alt="Contoh logam" loading="lazy">
+        <div class="card-b"><h3>Logam</h3><div class="meter"><i style="width:74.19%"></i></div><p class="rc">Dikenali 74,2%</p>
+        <p>Bilas sisa makanan pada kaleng. Logam bisa dilebur dan didaur ulang berkali-kali.</p></div>
+      </article>
+      <article class="card" style="--k:var(--k-paper)">
+        <img src="{{ url_for('static', filename='img/paper.jpg') }}" alt="Contoh kertas" loading="lazy">
+        <div class="card-b"><h3>Kertas</h3><div class="meter"><i style="width:92.13%"></i></div><p class="rc">Dikenali 92,1%</p>
+        <p>Pisahkan dari sampah basah. Kertas berminyak atau basah sulit didaur ulang.</p></div>
+      </article>
+      <article class="card" style="--k:var(--k-plastic)">
+        <img src="{{ url_for('static', filename='img/plastic.jpg') }}" alt="Contoh plastik" loading="lazy">
+        <div class="card-b"><h3>Plastik</h3><div class="meter"><i style="width:79.45%"></i></div><p class="rc">Dikenali 79,5%</p>
+        <p>Bilas dan keringkan. Cek kode segitiga di dasar kemasan untuk mengetahui jenis plastiknya.</p></div>
+      </article>
+      <article class="card" style="--k:var(--k-trash)">
+        <img src="{{ url_for('static', filename='img/trash.jpg') }}" alt="Contoh sampah lainnya" loading="lazy">
+        <div class="card-b"><h3>Sampah lainnya</h3><div class="meter"><i style="width:40%"></i></div><p class="rc">Dikenali 40,0%</p>
+        <p>Benda yang umumnya tidak bisa didaur ulang. Buang ke tempat sampah residu.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section class="sec" id="model">
+  <div class="wrap two">
+    <div>
+      <h2>Dua model, satu yang lebih baik</h2>
+      <p>Model pertama adalah CNN yang dilatih dari nol dengan tiga blok konvolusi. Hasilnya cukup, tetapi masih sering tertukar antara kaca, logam, dan plastik.</p>
+      <p>Model kedua memakai transfer learning: MobileNetV2 yang sudah belajar mengenali jutaan gambar di ImageNet, lalu disesuaikan untuk enam kategori sampah. Hanya lapisan klasifikasi di ujungnya yang dilatih ulang, dan akurasinya naik 15,53 poin persentase.</p>
+      <ul class="spec">
+        <li><b>2.527</b> gambar, dibagi 70% latih, 15% validasi, 15% uji</li>
+        <li><b>128 × 128</b> piksel ukuran input model</li>
+        <li><b>82.374</b> parameter yang dilatih pada MobileNetV2</li>
+      </ul>
+    </div>
+    <div class="compare">
+      <h3>Akurasi pada 380 gambar uji</h3>
+      <div class="crow"><span>CNN awal</span><div class="track"><i class="mute" style="width:66.05%"></i></div><b>66,05%</b></div>
+      <div class="crow"><span>MobileNetV2</span><div class="track"><i style="width:81.58%"></i></div><b>81,58%</b></div>
+      <p class="honest"><b>Batasan yang perlu diketahui.</b> Kategori sampah lainnya paling sulit dikenali karena hanya ada 137 gambar dalam dataset. Model juga hanya mengenal enam kategori: foto benda lain tetap akan dimasukkan ke salah satunya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COBA ============ -->
+<section class="sec try" id="coba">
+  <div class="wrap">
+    <div class="head">
+      <h2>Sekarang, coba sendiri</h2>
+      <p>Unggah foto sampah dan lihat bagaimana model menebaknya.</p>
+    </div>
+
+    <div class="try-grid">
+      <section class="panel" aria-labelledby="judul-unggah">
+        <h3 id="judul-unggah">Pilih gambar</h3>
+        
+<label class="drop" id="drop" for="file">
+  <img id="preview" alt="Pratinjau gambar yang dipilih" hidden>
+  <span id="drop-text">
+    <strong>Klik untuk memilih foto</strong> atau seret gambar ke sini<br>
+    <small>JPG, PNG, atau WebP, maksimal 8 MB</small>
+  </span>
+</label>
+
+<div class="image-options">
+  <label for="file" class="option-button">
+    <span>📁</span>
+    Upload Foto
+  </label>
+
+  <button type="button" id="openCamera" class="option-button">
+    <span>📷</span>
+    Ambil Foto
+  </button>
+</div>
+
+<!-- Input foto, digunakan untuk upload dan hasil kamera -->
+<input type="file" id="file" accept="image/*" hidden>
+
+<!-- Area kamera -->
+<div id="cameraContainer" hidden>
+  <video id="cameraPreview" autoplay playsinline></video>
+
+  <div class="camera-actions">
+    <button type="button" id="capturePhoto">
+      Ambil Gambar
+    </button>
+
+    <button type="button" id="closeCamera">
+      Tutup Kamera
+    </button>
+  </div>
+</div>
+
+<canvas id="cameraCanvas" hidden></canvas>
+
+        <fieldset class="models" id="models" hidden>
+          <legend>Model yang dipakai</legend>
+        </fieldset>
+
+        <button id="run" class="btn" disabled>Klasifikasikan</button>
+        <p class="msg" id="error" role="alert" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-hasil" aria-live="polite">
+        <h3 id="judul-hasil">Hasil</h3>
+        <p class="empty" id="empty">Hasil prediksi akan tampil di sini setelah gambar dikirim.</p>
+
+        <div id="result" hidden>
+          <p class="answer">Ini terlihat seperti <strong id="label"></strong></p>
+          <p class="conf"><span id="conf"></span> yakin <small id="by"></small></p>
+          <p class="warn" id="warn" hidden>Keyakinan model rendah. Coba foto dengan satu benda, latar polos, dan cahaya yang cukup.</p>
+          <div id="bars" class="bars"></div>
+          <p class="tip" id="tip"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>PemilahSampah</b> &middot; Proyek klasifikasi citra sampah dengan CNN dan MobileNetV2.</p>
+    <p>Dataset: <a href="https://github.com/garythung/trashnet" target="_blank" rel="noopener">TrashNet</a> oleh Gary Thung dan Mindy Yang. Foto contoh diambil dari dataset tersebut.</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
